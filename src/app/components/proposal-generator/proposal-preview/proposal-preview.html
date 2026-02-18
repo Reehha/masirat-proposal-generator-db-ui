@@ -42,10 +42,13 @@
         <!-- Month cells -->
         <div class="gantt-col month-col" *ngFor="let c of timeline?.months; let j = index">
           <!-- Show card ONLY on diagonal -->
-          <div class="task-bar" *ngIf="(timeline.months.length - 1 - i) === j && m?.description"
-            title="{{ m.description }}">
-            {{ m.description }}
-          </div>
+          <div
+          class="task-bar"
+          *ngIf="j === (timeline.months.length - 1 - i) && timeline.months[j]?.description"
+          title="{{ timeline.months[j]?.description }}"
+        >
+          {{ timeline.months[j]?.description }}
+        </div>                     
         </div>
       </div>
     </div>
